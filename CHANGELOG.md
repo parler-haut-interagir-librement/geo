@@ -1,8 +1,18 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/geo` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.2-alpha - 2026-12-08
+
+### Security
+
+- `InvalidPlace::ip()` takes no argument and its message leaves the address out, `The text is not an IP address.`:
+  what a client sends for its address is most often its address, personal data that a log keeps. The message of
+  `InvalidDatabase` for a search tree that does not end no longer names the address looked up either.
 
 ## 0.1.1-alpha - 2026-11-25
 

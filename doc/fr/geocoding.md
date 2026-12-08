@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=393ab23d8fd4c72572b08674b3522f3183f4ceaa863fca98f833fc5b22e283d7 -->
+<!-- phil-dev source-sha256=ed0265dee7aa117a053889bf7a6d80fffcc8593d540d8c6fc769a263228ca2b2 -->
 # Géocodage
 
 ## Les ports
@@ -43,6 +43,11 @@ fixés sur chaque requête par `withOptions()`, de sorte qu'un fournisseur lent 
 plutôt que pendant `default_socket_timeout`, et qu'une réponse lente échoue en `GeocodingFailed`, qu'une chaîne
 contourne. L'un et l'autre sont au-dessus de zéro et d'au plus 120 secondes, l'appel entier n'étant pas plus court que
 l'attente.
+
+Une URL de base peut aussi être un chemin, `/nominatim`, que le client donné résout par rapport à sa propre URI de base.
+Un client qui se replie sur d'autres URI de base quand une requête échoue — le `RetryableHttpClient` de Symfony au-dessus
+d'un `ScopingHttpClient`, comme est construit un client à portée avec `retry_failed.base_uris` — interroge alors à tour
+de rôle les miroirs d'un serveur auto-hébergé ; une URL de base qui est une adresse entière reste sur son hôte.
 
 ```php
 use Phil\Geo\Geocoding\Adapter\NominatimGeocoder;
@@ -139,8 +144,9 @@ $place?->countryCode;  // "GB"
   région et le nom du pays, dans la locale passée.
 - Un réseau que la base ne contient pas, ou une fiche sans position (toutes les fiches d'une base de pays), ne donne
   aucun lieu.
-- Une adresse invalide lance `InvalidPlace`, dont le message n'en montre que les 64 premiers octets, caractères de
-  contrôle échappés ; un fichier absent, illisible ou endommagé, `InvalidDatabase`.
+- Une adresse invalide lance `InvalidPlace`, dont le message la laisse de côté : ce qu'un client envoie pour son
+  adresse est le plus souvent son adresse ; un fichier absent, illisible ou endommagé, `InvalidDatabase`, dont le
+  message ne nomme aucune adresse non plus.
 
 `Database` lit tout fichier MaxMind DB, comme le décrit la spécification de son format (version 2.0) : `find($ip)` donne
 la fiche du réseau auquel appartient une adresse, telle que la base la contient, et `metadata()` ce que le fichier dit

@@ -42,6 +42,11 @@ by `withOptions()`, so that a slow provider holds a worker for seconds rather th
 a slow answer fails as a `GeocodingFailed` that a chain passes over. Either is above zero and at most 120 seconds, the
 whole call no shorter than the wait.
 
+A base URL may also be a path, `/nominatim`, that the client given resolves against its own base URI. A client that
+falls back to other base URIs when a request fails — Symfony's `RetryableHttpClient` over a `ScopingHttpClient`, as a
+scoped client with `retry_failed.base_uris` is built — then asks the mirrors of a self-hosted server in turn; a base
+URL that is a whole address stays on its host.
+
 ```php
 use Phil\Geo\Geocoding\Adapter\NominatimGeocoder;
 use Phil\Geo\Geocoding\Timeouts;
@@ -133,8 +138,9 @@ $place?->countryCode;  // "GB"
   city, the region and the country's name, in the locale given.
 - A network the database does not hold, or a record without a position — every record of a country database —, gives
   no place.
-- An address that is not one throws `InvalidPlace`, whose message shows at most its first 64 bytes, control
-  characters escaped; a file that is missing, unreadable or broken, `InvalidDatabase`.
+- An address that is not one throws `InvalidPlace`, whose message leaves it out: what a client sends for its address
+  is most often its address; a file that is missing, unreadable or broken, `InvalidDatabase`, whose message names no
+  address either.
 
 `Database` reads any MaxMind DB file, as its format specification (version 2.0) describes: `find($ip)` gives the
 record of the network an address belongs to, as the database holds it, and `metadata()` what the file says of
