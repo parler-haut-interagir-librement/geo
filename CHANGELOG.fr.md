@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8be611a79b57b77c319d588ef7e3fea5fcd634e76fba92f6f718403c9993d085 -->
+<!-- phil-dev source-sha256=4356ea6feec4df58ef5fc5ed9eb54e8102b505fc65cbbc1677859b9e5c849e72 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,23 @@ Tous les changements notables de `phil/geo` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-18
 
-La prochaine version est la 0.1.2-alpha.
+### Ajouté
+
+- `Privacy\CellGrid` et `Privacy\Cell` : une grille fixe de cellules de 10 m à 1 000 km ; `blur()` donne le milieu de
+  la cellule où tombe une position, le même pour toutes les positions de la cellule.
+- `Privacy\PrivacyZone` et `Privacy\PrivacyZones` : des cercles de 100 m à 50 km autour de lieux à cacher, un domicile
+  le plus souvent ; `hides()` et `visible()` écartent les positions qui y sont. `PrivacyZone::around()` déplace le
+  milieu du lieu d'au plus la moitié du rayon, tiré d'un HMAC du lieu sous une clé dérivée du secret de l'application
+  (16 octets au moins), pour que des positions arrêtées au bord ne dessinent jamais le lieu.
+- `Radius` : les lieux à une distance d'un point au plus, les plus proches d'abord, par son rectangle englobant (`$box`)
+  puis la distance exacte ; au plus la moitié de la circonférence de la Terre.
+- `Coordinates::moved()` : le point atteint selon un cap après une distance, sur un grand cercle.
+- `InvalidCoordinates::bearing()`, `cell()`, `radius()`, `zone()`, `secret()`, `zones()` et `item()`.
+- La documentation de la confidentialité, en anglais et en français.
+
+## 0.1.2-alpha - 2026-12-08
 
 ### Sécurité
 
